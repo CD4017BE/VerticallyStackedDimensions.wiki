@@ -10,7 +10,7 @@ Any dimension available in the game can theoretically be part of a dimension sta
 Dimension stacks are registered inside this mods config file. This is simply done by adding vector entries containing the dimension ids in bottom to top ordering to the `linked_dimensions` variable.  
 _Each vector entry contains the numerical ids separated by `,` and enclosed between `[` and `]#`. Multiple dimension stack vectors are again separated by `,`._
 
-Note: each dimension can only be part of at most one dimension stack. Attempting to put the same dimension Id into multiple stacks may result in weird behavior.
+Note: each dimension can only appear at most once in only one dimension stack. The only exception is putting the same dimension at both ends of a dimension stack, which will create a "dimension loop" instead of a stack.
 
 The vanilla dimension ids are:
 - -1: Nether
