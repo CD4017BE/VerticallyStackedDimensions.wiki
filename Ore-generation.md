@@ -1,5 +1,4 @@
-You can add custom ore generation for individual dimensions in the `INIT` section of the config script.
-The general syntax is:
+You can add custom ore generation for individual dimensions in the `INIT` section of the config script. The general syntax is:  
 `add("oregen", <dimId>, <targetBlock>, <veinsPerChunk>, <oreVein>, <mode>, <heights>);`
 - `<dimId>`: the numerical id of the dimension to generate in.
 - `<targetBlock>`: a string or Array `[]` of strings specifying wich blocks to replace.  
