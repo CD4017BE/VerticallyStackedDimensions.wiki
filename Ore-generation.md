@@ -16,4 +16,8 @@ For example `["minecraft:stone", "minecraft:netherrack"]` would generate ore in 
     - `"gaussian"` spreads ore veins with a Gaussian distribution centered around `mainY` with standard deviation `devY`.  
 `<heights>`= `[mainY, devY]#`
 
- 
+## Removing existing ore generation
+The vanilla ore generation can be disabled for individual ores by setting the corresponding `disable_ore` variable to `true`.  
+This affects Overworld and Nether ore generation.
+
+Modded ore generation can only be disabled via the respective mod's config if it provides such an option (usually they do).
