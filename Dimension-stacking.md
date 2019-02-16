@@ -7,7 +7,7 @@ These portals will later lead to the adjacent dimension according to the `dimens
 Any dimension available in the game can theoretically be part of a dimension stack. It is also possible to have multiple independent `dimension stacks`, where players can't travel between without the help of external teleportation devices.
 
 ## Defining dimension stacks
-Dimension stacks are registered inside this mods config file. This is simply done by adding the following line (for each such stack) into the `PRE_INIT()` section:
+Dimension stacks are registered inside this mods [config file](General-Configuration). This is simply done by adding the following line (for each such stack) into the `PRE_INIT()` section:
 
 ```add("dimstack", [<bottomDim>, <nextDimUp>, ..., <topDim>]#);```
 
