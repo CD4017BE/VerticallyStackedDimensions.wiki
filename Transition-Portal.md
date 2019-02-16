@@ -14,4 +14,12 @@ This way you dig or pillar your way through the portal.
 ## Synchronization
 Because the chunks on the other side aren't always loaded, the portal blocks store the necessary information in their block state and synchronize whenever it changes. This synchronization causes the adjacent chunk in the other dimension to force load and happens when one of the two blocks in front of the portal changes between a solid and a non solid block. Synchronization also happens just before teleporting Entities or breaking/placing blocks on the other side.
 
-Known issue: Breaking or placing blocks in the second position is not immediately noticed by the portal because it's too far away to receive a block update.
+~~Known issue: Breaking or placing blocks in the second position is not immediately noticed by the portal because it's too far away to receive a block update.~~ **<- has been fixed**
+
+## Specialties of "top open" dimensions:
+If the terrain of a dimension does not reach the upper most segment (Y-levels 240 to 255) of a chunk so that this 16x16x16 region contains nothing but air blocks then the upper portal layer won't be generated in that chunk.
+
+Instead the portals are later generated "on demand" as soon as a block is placed at Y-level 253 or above. This will then generate the portals in a 2x2 chunk area centered around the placement event. (this will also trigger if the block placement wasn't caused by a player)
+
+The reason for this special behavior is that certain things like spawn point and surface generated features could otherwise get confused by the portal layer at the ceiling. Also does this improve performance for worlds that are mostly empty or have very low surface level.
+(see [#7](https://github.com/CD4017BE/VerticallyStackedDimensions/issues/7) for details)
