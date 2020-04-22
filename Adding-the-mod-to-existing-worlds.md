@@ -1,6 +1,8 @@
-Since this mod heavily affects world generation, adding its features to an already generated World is not trivial. The mod won't have any effect if you just drop it into the mods folder and launch your savegame with any further configuration.
+Since this mod heavily affects world generation, adding its features to an already generated World is not trivial. The mod won't have any effect if you just drop it into the mods folder and launch your savegame without any further configuration.
 
-Normally you would configure your dimension stack and world generation features in the Dimension Stack Editor during world creation (or use the config file). In this case you do the same but instead of clicking `Create new world` at the end, you click `Cancel` and then start you old savegame instead. For multiplayer servers you just do the normal setup with either "config only" or copying the `dimensionstack.dat` from a singleplayer test world over into the server savegame.
+**Before you proceed, create a backup of your world just in case something goes wrong!**
+
+Normally you would configure your dimension stack and world generation features in the Dimension Stack Editor during world creation (or use the config file). In this case you do the same but instead of clicking `Create new world` at the end, you click `Cancel` and then start your old savegame instead. For multiplayer servers you just do the normal setup with either "config only" or copying the `dimensionstack.dat` from a singleplayer test world over into the server savegame. (see [configuration](General-Configuration))
 
 However, at this point all preexisting chunks would still be missing the portal blocks and other world generation features. Only new chunks would have them generated.
 
@@ -17,3 +19,5 @@ You have to run this command for all affected dimensions and specify a block reg
 
 These usually run relatively fast and should be able to handle even large areas like 4000 x 4000 blocks within a few minutes, depending on how many of the chunks in that region actually exist and how many blocks need to be checked & modified by the generators. The game will continue to run during the process but with a slightly lagging tickrate (+50 ms/tick).
 Also, running multiple generators at once is more efficient than running them individually since most of the time is spend loading the chunks from disk.
+
+*Remember that all the world generation configurations (including bedrock **replacement**) must be set up **before** you add the `dimensionstack.dat` to your world save, otherwise they won't work! If you messed that up, you must delete the file and add it again with the correct settings.*
