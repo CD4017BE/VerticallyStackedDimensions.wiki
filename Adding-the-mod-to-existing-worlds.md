@@ -20,4 +20,6 @@ You have to run this command for all affected dimensions and specify a block reg
 These usually run relatively fast and should be able to handle even large areas like 4000 x 4000 blocks within a few minutes, depending on how many of the chunks in that region actually exist and how many blocks need to be checked & modified by the generators. The game will continue to run during the process but with a slightly lagging tickrate (+50 ms/tick).
 Also, running multiple generators at once is more efficient than running them individually since most of the time is spend loading the chunks from disk.
 
+Full command example: `/ds_regen ~ -2048 -2048 2048 2048 portals blockRepl` (the '~' can be used instead of an explicit dimension id to refer to whatever dimension the player is currently in)
+
 *Remember that all the world generation configurations (including bedrock **replacement**) must be set up **before** you add the `dimensionstack.dat` to your world save, otherwise they won't work! If you messed that up, you must delete the file and add it again with the correct settings.*
